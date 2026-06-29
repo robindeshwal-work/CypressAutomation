@@ -1,0 +1,109 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2024-07-16T00:52:03.432Z",
+    "end": "2024-07-16T00:52:17.262Z",
+    "duration": 13830,
+    "testsRegistered": 1,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e1dddfa9-9a0b-4923-9b66-2b055313d7c8",
+      "title": "",
+      "fullFile": "cypress\\integration\\examples\\Framework_4_sum_of_web_data_table_product_amounts.js",
+      "file": "cypress\\integration\\examples\\Framework_4_sum_of_web_data_table_product_amounts.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "701f1785-7106-448d-80a6-af313400d048",
+          "title": "my framework",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "my framework test",
+              "fullTitle": "my framework my framework test",
+              "timedOut": null,
+              "duration": 164,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "[\n  {\n    \"title\": \"cypress-mochawesome-reporter-videos-failed\",\n    \"value\": \"cypress\\\\integration\\\\examples\\\\Framework_4_sum_of_web_data_table_product_amounts.js\"\n  },\n  {\n    \"title\": \"cypress-mochawesome-reporter-screenshots\",\n    \"value\": [\n      [\n        \"\\\\Framework_4_sum_of_web_data_table_product_amounts.js\\\\my framework -- my framework test (failed).png\"\n      ],\n      [\n        \"\\\\Framework_4_sum_of_web_data_table_product_amounts.js\\\\my framework -- my framework test (failed) (attempt 2).png\"\n      ],\n      [\n        \"\\\\Framework_4_sum_of_web_data_table_product_amounts.js\\\\my framework -- my framework test (failed) (attempt 3).png\"\n      ]\n    ]\n  }\n]",
+              "code": "// The below cypress config is to increase timeout for a particular test case\n// Cypress.config('defaultCommandTimeout',9000)\nvar homepage = new _HomePage[\"default\"]();\nvar productpage = new _ProductsPage[\"default\"]();\nvar checkoutpage = new _CheckoutPage[\"default\"]();\nvar submissionpage = new _SubmissionPage[\"default\"]();\ncy.visit(\"https://rahulshettyacademy.com/angularpractice/\");\nhomepage.getShopTab().click(); // click on Shop link\n// cy.pause() // It will pause the execution for you to debug or something\nthis.data.productName.forEach(function (element) {\n  cy.SelectProduct(element);\n});\nproductpage.getCheckoutBtn().click();\nvar sum = 0;\ncheckoutpage.getProductsAmount().each(function ($el, index, $list) {\n  var amount = $el.text();\n  var amountExtract = amount.split(\" \");\n  cy.log(amountExtract[1]); // It will print all amount for all products\n  amountExtract = amountExtract[1].trim();\n  // sum=Number(sum)+Number(amountExtract)\n  sum = sum + Number(amountExtract);\n}).then(function ()\n// Since all above commands are non-cypress commands, so code will execute asynchronously,\n//  so we need to resolve the promise so that code gets executed in sequence and get \n// proper value of sum\n{\n  cy.log(\"sum of amount of all products is \" + sum);\n});\ncheckoutpage.getTotalAmount().then(function (element) {\n  var totalAmount = element.text();\n  totalAmount = totalAmount.split(\" \");\n  totalAmount = totalAmount[1].trim();\n  totalAmount = Number(totalAmount);\n  // Below code statement will compare total amount with sum of all products amount\n  expect(totalAmount).to.equal(sum);\n});\ncheckoutpage.getFinalCheckoutBtn().click();\nsubmissionpage.getCountryTextBox().type(\"India\");\nsubmissionpage.getCountryName().click();\nsubmissionpage.getAgreeCheckbox().click({\n  force: true\n});\nsubmissionpage.getPurchaseBtn().click();\nsubmissionpage.getAlertText().then(function (element) {\n  var alertText = element.text();\n  expect(alertText.includes(\"FailSuccess\")).to.be[\"true\"];\n});",
+              "err": {
+                "message": "TypeError: Cannot read properties of undefined (reading 'productName')",
+                "estack": "TypeError: Cannot read properties of undefined (reading 'productName')\n    at Context.eval (cypress/integration/examples/Framework_4_sum_of_web_data_table_product_amounts.js:30:18)",
+                "diff": null
+              },
+              "uuid": "8a9caf6e-6df1-4f2e-80a1-fa8cd7da8767",
+              "parentUUID": "701f1785-7106-448d-80a6-af313400d048",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "8a9caf6e-6df1-4f2e-80a1-fa8cd7da8767"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 164,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.0.1"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "overwrite": false,
+        "html": false,
+        "json": true,
+        "reportDir": "cypress\\reports\\html\\.jsons"
+      },
+      "version": "6.2.0"
+    }
+  }
+}
